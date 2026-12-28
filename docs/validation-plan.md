@@ -8,6 +8,8 @@ The repository-level Pytest suite exercises malformed or missing files, rotated 
 
 ### Revision 1.0 verification record
 
+The [independent industrial audit](industrial-audit.md) records the subsequent 85-test run, counterfactual controls, and physical and temporal checks against the same fixture digests.
+
 On 2026-12-28, two builds in fresh directories and the working snapshot matched on filenames, bytes and all nine SHA-256 digests. Python 3.12.16 and Pytest 9.2.0 ran 68 passing development tests. Ruff 0.17.8 passed lint and format checks. The pinned Harbor 0.25.0 library parsed the schema 1.4 task configuration. Full Harbor execution belongs to later phases.
 
 | File | SHA-256 of the UTF-8 file, including its final LF |

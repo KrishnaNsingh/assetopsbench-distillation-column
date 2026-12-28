@@ -35,7 +35,7 @@ The [machine-readable field definitions](../scripts/fixture_schema.py) specify c
 | distillate_kmol_h | FT-102 | kmol/h | 30–45 |
 | bottoms_kmol_h | FT-103 | kmol/h | 50–80 |
 | reflux_kmol_h | FT-104 | kmol/h | 45–90 |
-| vapor_kmol_h | FT-105 | kmol/h | 75–135 |
+| vapor_kmol_h (overhead vapor entering the total condenser) | FT-105 | kmol/h | 75–135 |
 | pressure_bar_abs | PT-101 | bar absolute | 1.00–1.15 |
 | top_temperature_c | TT-101 | °C | 78–85 |
 

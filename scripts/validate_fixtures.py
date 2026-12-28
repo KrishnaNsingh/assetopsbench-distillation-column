@@ -154,8 +154,12 @@ def checked_channel(check: Row, snapshot: Row) -> str:
 
 
 def supported_discrepancy(check: Row, alarm: Row, cutoff: datetime) -> bool:
+    """Evaluate a linked comparison on its declared measurement basis."""
     return (
         check["valid"]
+        and check["measurement_unit"] == "kmol/h"
+        and check["method"] == "independent_transfer_standard"
+        and check["allowable_difference_kmol_h"] > 0
         and in_window(check, "measured_at", alarm, cutoff)
         and abs(check["observed_rate_kmol_h"] - check["reference_rate_kmol_h"])
         > check["allowable_difference_kmol_h"]
@@ -241,7 +245,7 @@ def check_shift(case: Row, group: Tables, shared: dict[str, Row]) -> None:
     for r in group["instrument_checks.csv"]:
         require(
             r["measurement_unit"] == "kmol/h"
-            and r["allowable_difference_kmol_h"] > 0
+            and r["allowable_difference_kmol_h"] == Decimal("0.5")
             and r["method"] == "independent_transfer_standard",
             "instrument unit, method or tolerance",
         )
@@ -325,10 +329,20 @@ def validate(directory: Path) -> dict[str, int]:
     require(len(cases) == 3 and case_ids == {"S-42", "S-17", "S-68"}, "invalid case manifest")
     require(len({c["decision_cutoff"].date() for c in cases}) == len(cases), "overlapping shifts")
     shifted = {name: rows for name, rows in data.items() if name not in shared}
+    # Revision 1.0 has fixed register sizes. Comparing shifts only to each
+    # other would accept the same missing observation in all three.
+    per_shift = {
+        "cases.json": 1,
+        "alarms.json": 1,
+        "telemetry.csv": 16,
+        "predictions.csv": 4,
+        "assays.csv": 2,
+        "instrument_checks.csv": 1,
+    }
     for name, rows in shifted.items():
         require({r["case_id"] for r in rows} == case_ids, f"{name}: missing or unknown case")
         counts = [sum(r["case_id"] == cid for r in rows) for cid in case_ids]
-        require(len(set(counts)) == 1, f"{name}: unequal shift coverage")
+        require(all(count == per_shift[name] for count in counts), f"{name}: shift coverage")
     for case in cases:
         group = {
             name: [r for r in rows if r["case_id"] == case["case_id"]]

@@ -10,6 +10,8 @@ The data directory contains one cutoff snapshot per listed shift in common table
 
 Use `measured_at` for telemetry and instrument comparisons. A check compares the tagged meter to an independent transfer standard on the same stream at the instant of its linked `telemetry_id`. A discrepancy requires an absolute difference strictly greater than `allowable_difference_kmol_h`. A check on a different tag cannot identify an external meter fault. For the laboratory use `collected_at`, `reported_at` and `available_at` separately. The two alarm endpoints and cutoff are inclusive. The completed alarm log has its own availability time. Historical results reported before the alarm do not belong in `excluded_assays`. Treat each shift independently, with complete published registers through its cutoff. The fixture supplies a unique latest valid complete flow row. Do not interpolate, average rows or substitute a reference rate into the reported flow gap.
 
+For this column, FT-105 measures overhead vapor entering the total condenser. FT-104 measures liquid reflux leaving it. The other condenser outlet is distillate. The temperature channel provides top-section operating context. Determine sample quality from eligible assays.
+
 ## Answer format
 
 Return an object with one key, `cases`, an array containing one object per listed case. Include every field below. Each evidence field holds an array of unique record IDs. Array and object order have no significance.
