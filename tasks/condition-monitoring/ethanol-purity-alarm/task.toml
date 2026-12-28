@@ -8,7 +8,7 @@ owner = "KrishnaNsingh"
 task_family = "Condition monitoring and diagnosis"
 asset_classes = ["industrial ethanol distillation column"]
 capabilities = ["record-selection", "flow-balance-calculation", "evidence-verification", "abstention"]
-data_provenance = "Planned author-generated, deterministic synthetic shift records for DC-01"
+data_provenance = "Author-generated deterministic synthetic DC-01 shift records, dataset revision 1.0"
 
 [agent]
 timeout_sec = 600

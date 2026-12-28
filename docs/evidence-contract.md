@@ -1,39 +1,63 @@
-# Evidence contract, draft 1
+# DC-01 evidence contract · revision 1.0
 
-This specification governs Phase 2. The agent's exact deliverable is in the [task instruction](../tasks/condition-monitoring/ethanol-purity-alarm/instruction.md).
+The nine files in `environment/data/` form a synthetic, read-only decision snapshot. The asset registry records `dataset_revision`. Each shift has its own clock and manifest. Filter by case and asset before evaluating time. The [agent instruction](../tasks/condition-monitoring/ethanol-purity-alarm/instruction.md) defines the JSON deliverable.
 
-## Inputs
+## Data dictionary
 
-Use a flat `/app/data` directory. JSON files hold arrays of objects. CSV files have a header and one observation per row. In each table require an opaque globally unique `evidence_id`, an `asset_id`, UTC `available_at` and an explicit `synthetic` flag set to true. Require `case_id` on shift-specific records. Use lowercase true/false in CSV. Retain decimal strings as written when parsing CSV. Give files neutral names and never encode a conclusion in an identifier. A case references shared asset and policy records by ID.
+Every row has these four required fields.
 
-| File | Additional required fields and interpretation |
+| Field | Type and meaning |
 | --- | --- |
-| assets.json | Asset class, distillate sampling point and tag dictionary mapping the seven operating channels to identifiers and units. Distinguish absolute column pressure from gauge pressure. |
-| cases.json | case_id, alarm_id, asset_record_id, specification_id, flow_policy_id, decision_cutoff. One row per independent shift. |
-| alarms.json | case_id, start_at, end_at, prediction_id, alarm type. Record available by cutoff. |
-| specifications.json | effective_from, minimum_ethanol_mole_fraction, stream (distillate). One applicable issued specification per shift. |
-| flow_policies.json | effective_from, tolerance_kmol_h, snapshot selection rule. One applicable policy per shift. |
-| telemetry.csv | case_id, measured_at, valid, pressure_bar_abs, top_temperature_c, reflux_kmol_h, vapor_kmol_h, distillate_kmol_h, bottoms_kmol_h, feed_kmol_h. One synchronized snapshot per timestamp and case. |
-| predictions.csv | case_id, measured_at, predicted_ethanol_mole_fraction, source_model_id. Predetermined synthetic estimate for the alarm. |
-| assays.csv | case_id, stream, sampling_point_id, collected_at, reported_at, valid, ethanol_mole_fraction. Independent laboratory observation. |
-| instrument_checks.csv | case_id, meter_id, measured_at, valid, method, observed_rate_kmol_h, reference_rate_kmol_h, allowable_difference_kmol_h, finding. An independent comparison at the same operating point supports a bias when the absolute difference exceeds the stated check limit and the finding agrees. |
+| evidence_id | Globally unique string consisting of `E-` and ten lowercase hexadecimal digits. Used for joins and citations. |
+| asset_id | String, `DC-01`. Shared policies also carry the asset ID. |
+| available_at | UTC timestamp of first operator access to this record. For an alarm it refers to the completed interval log. |
+| synthetic | Boolean true on every record. Includes lab assays, independent checks and recorded model outputs. |
 
-Asset, policy and specification records must be issued by cutoff and effective for the entire alarm window. The case manifest is the replay envelope. A record's availability is the earliest time an operator could consult it. In the retrospective export later rows may exist, but cannot support an answer. For measurements require measured_at ≤ available_at. For assays require collected_at ≤ reported_at ≤ available_at. Use ISO 8601 UTC seconds with a terminal Z. The closed event interval and inclusive availability cutoff are independent tests. An in-window collection with a late result is unusable. An available pre-window collection can explain exclusion only. Make the register complete for each case through its cutoff so absence can support abstention.
+Shift-specific rows also require `case_id`, a neutral string from the manifest. JSON files contain arrays of records with native numbers and Booleans. CSV has one header and one row per observation, with lowercase Boolean text. All times are ISO 8601 UTC seconds ending in Z. Measurements use finite decimal values. All fields are mandatory and non-null. Duplicate IDs, unexpected keys, invalid flags or incomplete synchronized rows invalidate the fixture. A well-formed row marked `valid=false` cannot support a measurement claim.
 
-## Synthetic design parameters for review
+| File | Scope / rows | Additional fields and interpretation |
+| --- | --- | --- |
+| assets.json | Shared / 1 | `asset_type`, `process_description`, `sampling_point_id` (overhead SP-01), `dataset_revision` and `tags`. Tags map each operating channel to an object with an instrument `id` and `unit`. |
+| specifications.json | Shared / 1 | `effective_from` (UTC), `stream` (distillate), `minimum_ethanol_mole_fraction` (number), `purity_unit` (mole fraction). |
+| flow_policies.json | Shared / 1 | `effective_from`, `tolerance_kmol_h`, `comparison_tolerance_kmol_h`, `selection` (latest_valid_synchronized), `flow_unit` (kmol/h). |
+| cases.json | Shift / 3 | `alarm_id`, `asset_record_id`, `specification_id`, `flow_policy_id` reference the corresponding evidence records. `decision_cutoff` sets the inclusive knowledge boundary. |
+| alarms.json | Shift / 3 | `start_at`, `end_at`, `prediction_id` and `alarm_type` (low_predicted_purity). The alarm ID is this record’s evidence ID. Resolve the threshold and cutoff through its case. |
+| telemetry.csv | Shift / 48 | `measured_at`, `valid` and the seven simultaneous instrument readings listed below. |
+| predictions.csv | Shift / 12 | `measured_at`, `predicted_ethanol_mole_fraction`, `source_model_id`. Four predetermined records per shift bracket the logged alarm interval. REC-01 identifies the synthetic estimate series. |
+| assays.csv | Shift / 6 | `collected_at`, `reported_at`, `stream`, `sampling_point_id`, `valid`, `ethanol_mole_fraction`. Collection describes the product sampled. Reporting and operator access are later events. |
+| instrument_checks.csv | Shift / 3 | `measured_at`, `telemetry_id`, `meter_id`, `method`, `valid`, `observed_rate_kmol_h`, `reference_rate_kmol_h`, `allowable_difference_kmol_h`, `measurement_unit`. The method is a same-stream independent transfer standard. The observed reading must match the tagged field in the linked snapshot. |
 
-Assume a steady-state column with one feed, distillate and bottoms as the only external products, negligible accumulation and no side draw, loss or reaction. Internal vapor and reflux do not enter the overall balance. Use near-atmospheric absolute pressure (1.0–1.15 bar), top temperature 78–85 °C, feed 90–110 kmol/h, distillate 30–45, bottoms 50–80, reflux 45–90 and internal vapor 75–135 kmol/h. Generate mutually consistent operating points first, then apply documented measurement deviations. These are fixture design ranges. For a total condenser under the stated simplifying assumptions choose internal vapor consistent with reflux plus distillate where applicable.
+The [machine-readable field definitions](../scripts/fixture_schema.py) specify column order and logical types. Decimal input validation permits at most six fractional places; revision 1.0 writes flows and temperature to one place, pressure to two and recorded purities to three. Keep the serialized precision for arithmetic.
 
-Propose a distillate specification of 0.85 ethanol mole fraction, assay/prediction design range 0.80–0.89 and a physical flow tolerance of 2.0 kmol/h. Purities must lie in [0,1]. For each shift use a distinct date, e.g. 2026-04-07 through 2026-04-09, with alarm 08:00:00Z–08:10:00Z and cutoff 08:20:00Z. Take one synchronized snapshot per minute. Review these values as synthetic scenario settings before freezing data. Confirm pressure basis, condenser assumptions, sample turnaround, check independence and ranges with the domain reviewer.
+| Telemetry field | Tag | Unit | Synthetic operating range |
+| --- | --- | --- | --- |
+| feed_kmol_h | FT-101 | kmol/h | 90–110 |
+| distillate_kmol_h | FT-102 | kmol/h | 30–45 |
+| bottoms_kmol_h | FT-103 | kmol/h | 50–80 |
+| reflux_kmol_h | FT-104 | kmol/h | 45–90 |
+| vapor_kmol_h | FT-105 | kmol/h | 75–135 |
+| pressure_bar_abs | PT-101 | bar absolute | 1.00–1.15 |
+| top_temperature_c | TT-101 | °C | 78–85 |
 
-## Selection and comparison
+## Time and selection
 
-Select the latest eligible valid telemetry snapshot with all seven channels present. Reject fixtures with a tied timestamp or no such row. Compute the physical status using exact decimal inputs and inclusive tolerance. Use absolute error ≤0.001 kmol/h only to compare the submitted numeric gap. Never round the reference gap before deciding its physical status.
+Each shift has 16 snapshots at five-minute intervals from 09:30 through 10:45 UTC. The alarm window is **[10:00, 10:30]**. The completed interval record is issued at 10:31. The decision cutoff is **10:45 inclusive**. This gives pre-alarm history, seven in-window readings and later readings that are known by the decision time. Every published record is available by its own shift’s cutoff. Delayed records used for negative controls exist only in development tests.
 
-For each shift permit at most one eligible quality conclusion and at most one independently supported biased meter. Reject contradictory fixtures during data validation. The specification comparison uses the assay at the specified sampling point. A compliant sample supports a conclusion about that sample alone. A low prediction triggers investigation. A large overall gap establishes inconsistency among measurements and cannot localize a meter.
+- Require measurement ≤ availability. For assays require collection ≤ report ≤ availability. Shared policy and specification must already apply to the window.
+- A qualifying assay must have valid status, matching case, asset, overhead collection point and stream, in-window collection, and report and availability by cutoff. An earlier sample reported during the alarm belongs in the exclusion group. An earlier sample also reported before the alarm is background.
+- Select the **latest** valid, complete, synchronized telemetry row in the window available by cutoff. Reject missing data and duplicate timestamps during fixture validation. Never assemble a snapshot from different times.
+- An eligible meter comparison must match asset, shift, event time, flow tag, unit and linked telemetry. Support a discrepancy only if the absolute observed–reference difference exceeds the stated check tolerance. Use the original three observed flows when reporting the balance.
 
-## Output and alternatives
+## Engineering model and generation
 
-All keys in the task instruction are mandatory. Optional keys are absent in this revision. Empty evidence lists and a null meter have explicit meanings. An unresolved quality claim cites the effective specification with no qualifying assay. The separate exclusion list records the applicable pre-window assay. Only check records can support meter attribution. For a supported bias, inspect and verify are equivalent next checks. For unresolved purity, fresh sampling with or without flow verification is acceptable. For a measured excursion, request process investigation.
+Assume one external feed, overhead distillate and bottoms, a common molar basis, negligible accumulation, no side streams and no reaction. The small variation in flow represents successive quasi-steady snapshots. The total condenser returns internal reflux and takes distillate, so overhead vapor equals reflux plus distillate in these fixtures. Pressure and temperature provide operating context. Feed and bottoms compositions are unspecified. The task makes no component-balance, equilibrium or causal inference from these channels.
 
-Compare case membership and evidence groups as unordered sets while rejecting duplicates. Accept reordered keys, whitespace, equivalent JSON numeric representations and alternative equally sufficient eligible evidence where the selection policy permits it. Reject malformed JSON, duplicate keys, nonfinite numbers, booleans used as numbers, unknown fields, free-text diagnoses, unidentified IDs, wrong group, unscoped evidence, incomplete coverage and invalid actions. Verifier evaluation uses a trusted immutable copy of the evidence, independent of any agent-written values. Only the JSON artifact crosses into grading.
+The generator varies nominal distillate (35.0 kmol/h) and bottoms (65.0 kmol/h) using four repeating decimal offsets and sums those streams to obtain physical feed. It then writes the observed instrument readings. The imbalanced shifts share their operating trace. An independent check can localize a discrepancy. The generating offset is unavailable as operating evidence. Lab and transfer-standard observations are assigned separately. In particular, the portable reference reading is entered independently of the displayed feed-minus-distillate calculation. All values are synthetic.
+
+The product threshold **0.85 mole fraction** places the synthetic assays on either side of a common specification. Equality meets specification. All purities must lie in [0,1]. The physical tolerance **2.0 kmol/h** distinguishes small reconciliation differences from the larger discrepancy at this nominal throughput. Calculate `abs(F - D - B)` with decimal inputs and use `gap <= 2.0` for physical acceptance. The independent check’s **0.5 kmol/h** tolerance applies only to its meter comparison. The separate **0.001 kmol/h** absolute tolerance is for comparing a future submitted number with the reference. All four values are benchmark conventions pending industrial review. The fixture establishes neither plant limits nor measured instrument accuracy.
+
+## Reproduction and answer contract
+
+Use `uv run python -m scripts.generate_fixtures --output PATH` for a fresh build or `--check` to compare the working snapshot. Fixed labels produce stable IDs, rows and headers have deterministic ordering, and UTF-8 files use LF line endings. The generator validates staged files before publication. Compare builds using the reproducibility test in [test_fixture_generation.py](../tests/test_fixture_generation.py).
+
+The planned answer path, required fields, controlled values, null meter convention, claim-specific evidence arrays and permitted alternative actions are in the [operator instruction](../tasks/condition-monitoring/ethanol-purity-alarm/instruction.md). Array order has no grading significance. Each case is required exactly once. The future grader will check those claims using a trusted fixture copy. The development validator reads input evidence only.

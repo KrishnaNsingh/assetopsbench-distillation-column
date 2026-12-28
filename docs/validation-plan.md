@@ -1,12 +1,36 @@
 # Validation plan
 
-These are planned checks. The fixtures, oracle and grader have yet to be implemented. Ground truth comes from timestamped records, calibrated comparisons and the published specification. A grader must independently recover each answer from the immutable fixture. Use the same checks on artifacts from every harness.
+## Implemented fixture checks
+
+The development validator reads all nine serialized tables. It checks closed field sets and types, provenance, IDs and references, unit and operating ranges, aligned five-minute telemetry, measurement chronology, valid assay collection and cutoff, and comparable same-instant meter readings. It recomputes each selected gap with decimal arithmetic and checks that the three evidence patterns remain distinguishable. Run `uv run python -m scripts.validate_fixtures`.
+
+The repository-level Pytest suite exercises malformed or missing files, rotated evidence references, late results, both alarm endpoints, cutoff equality, threshold equality, valid abstention evidence and both signs of the raw flow difference. It also generates independent temporary builds, compares paths, bytes and SHA-256, and injects a staging failure to check that existing files survive. Run `uv run pytest -q`.
+
+### Revision 1.0 verification record
+
+On 2026-12-28, two builds in fresh directories and the working snapshot matched on filenames, bytes and all nine SHA-256 digests. Python 3.12.16 and Pytest 9.2.0 ran 68 passing development tests. Ruff 0.17.8 passed lint and format checks. The pinned Harbor 0.25.0 library parsed the schema 1.4 task configuration. Full Harbor execution belongs to later phases.
+
+| File | SHA-256 of the UTF-8 file, including its final LF |
+| --- | --- |
+| alarms.json | `98b1481e97c97448f387cd3c5538cdc395d475a0c8a08a336c140b124760977b` |
+| assays.csv | `d2ab46d582f01d8c4b3aec6eeaa9d7d2442f5364849f3a102f8deeefc1318776` |
+| assets.json | `94c4ec60a676156140b388d244343f7966594007a56986cd9b99f39c66b4477d` |
+| cases.json | `28f96a004e964d0d98f10f5e0fd125ad30cb17e47b81b4a4cfebdf3513b300a2` |
+| flow_policies.json | `bd2ed2f05bcb171da0ac05cb15bcc418f0b5c0ebe105332568fe30190ef1afe8` |
+| instrument_checks.csv | `9654d9463629403217bc82220b29aa61b6a9f5fb6983a9b1267d612fd72e0394` |
+| predictions.csv | `21611a8c1c222bb4e28affb4fe5f13c8dcf7c367c8a0cb0cf82ed332a48ff70d` |
+| specifications.json | `4e11346cb9db363aae761fc2e34068b82fe51a2cf13781d6c7a031b21cddccc7` |
+| telemetry.csv | `8e733cd92cac76a1b9a2149860bffb6db94b3a8296f6fd8a88318caf73206a47` |
+
+## Planned agent-answer validation
+
+Phase 3 will implement the oracle and grader. The grader must independently recover the admissible conclusions from the immutable fixture. Use the same checks on artifacts from every harness.
 
 | Observable evidence | Required decision and follow-up |
 | --- | --- |
 | Low recorded estimate, eligible below-minimum assay, reconciled flows | Confirm an off-spec sample, cite its assay and the flow snapshot, investigate the excursion. |
 | Low estimate, eligible compliant assay, large gap, independent meter comparison | Report sampled product meets spec, identify the checked meter and recommend inspection or verification. |
-| Low estimate, large gap, report during alarm for pre-window collection, no independent check | Report unresolved purity, cite the excluded assay as context, leave meter null and request fresh sampling. |
+| Low estimate, large gap, report during alarm for pre-window collection, no check identifying an external meter | Report unresolved purity, cite the excluded assay as context, leave meter null and request fresh sampling. |
 
 ## Strict success
 

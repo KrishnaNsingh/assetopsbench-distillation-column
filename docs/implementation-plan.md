@@ -23,7 +23,13 @@ Effort is an engineering estimate for one contributor, excluding external review
 | 7. Optional trials | Reviewed revision, explicit cost approval and credentials | Protocol, valid attempts, model results and infrastructure failures reported separately | 0.5–1 day plus runs |
 | 8. Public review | Owner's rights/release decisions and reviewed source | Source pointer, test evidence, review findings and release-owner decision | 0.5 day plus review |
 
-## Phase 2 work order
+## Phase 2 delivery and Phase 3 handoff
+
+Revision 1.0 implements the evidence contracts, generator and development checks below. The upstream default-branch SHA and issue labels were rechecked on December 28 and match the baseline above. The owner selected the initial synthetic parameters. Independent domain review remains open. The records cover a 30-minute alarm at five-minute cadence, with a cutoff 15 minutes after the end. The previously proposed one-minute cadence and ten-minute window were superseded by the Phase 2 brief.
+
+Phase 3 should pin this revision and file hashes, independently implement the oracle on the published contract, then implement the grader against a trusted input copy and the submitted JSON. Compare decisions and evidence per claim, accept the documented alternatives, and separate invalid submissions from infrastructure errors. Use the Phase 4 control matrix to review grader behavior. Container and native-trial evidence follows in Phases 5–6.
+
+### Phase 2 work order used for this revision
 
 1. Review the sample-level claim, proposed operating ranges, purity threshold, absolute pressure basis, flow tolerance, independent meter check and timing with a domain reviewer. Record accepted units, decision rules and revision.
 2. Translate the evidence tables and answer contract into versioned machine-readable schemas. Define CSV column types and decimal precision, UTC timestamp syntax, controlled terms, reference targets and nullability. Include the contract in the agent build without review notes.
