@@ -1,0 +1,32 @@
+# Local toolchains and environments
+.tools/
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+# Local secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets/
+# Trial outputs
+jobs/
+logs/
+output/
+artifacts/
+*.log
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

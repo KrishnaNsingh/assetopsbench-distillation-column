@@ -1,0 +1,30 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[metadata]
+access = "public"
+approval_issue = 707
+owner = "KrishnaNsingh"
+task_family = "Condition monitoring and diagnosis"
+asset_classes = ["industrial ethanol distillation column"]
+capabilities = ["record-selection", "flow-balance-calculation", "evidence-verification", "abstention"]
+data_provenance = "Planned author-generated, deterministic synthetic shift records for DC-01"
+
+[agent]
+timeout_sec = 600
+
+[environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 2048
+build_timeout_sec = 600
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1024
+build_timeout_sec = 600

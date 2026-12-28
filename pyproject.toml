@@ -1,0 +1,25 @@
+[project]
+name = "assetopsbench-distillation-column"
+version = "0.1.0"
+description = "Development workspace for the DC-01 ethanol purity alarm Harbor task"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.14,<1"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".tools"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = [".tools", ".venv", "tasks"]
+addopts = "--strict-markers"

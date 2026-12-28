@@ -1,0 +1,5 @@
+# Contributing to this task
+
+Coordinate scope and progress in [issue #707](https://github.com/ibm-foundation/AssetOpsBench/issues/707). Keep data synthetic, record source revisions and confirm redistribution rights before public release. Keep development tests under repository-level `tests/` when added. Reserve the Harbor task's `tests/` for the isolated verifier. The agent-facing package includes only the operator instruction, input contract, evidence and tools.
+
+For an upstream contribution, follow the DCO sign-off procedure (`git commit -s` by the contributor), relevant staged release and secret checks, and document behavior, validation and limitations in the PR. Keep the implementation in its own repository. Release and license decisions belong to the owner and reviewers. [Upstream contribution rules](https://github.com/ibm-foundation/AssetOpsBench/blob/0b73f2ec39731d33e78cf61139af5dc46b5afc85/CONTRIBUTING.md) · [Scenario workflow](https://github.com/ibm-foundation/AssetOpsBench/blob/0b73f2ec39731d33e78cf61139af5dc46b5afc85/docs/scenario-contributions/README.md)
