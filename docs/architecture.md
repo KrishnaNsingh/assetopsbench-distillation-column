@@ -4,7 +4,7 @@ One native Harbor task covers three independent shift decisions. Each trial gets
 
 ## Fixture build in revision 1.0
 
-Run `scripts.generate_fixtures` on the development host. It stages CSV and JSON in a sibling temporary directory. `scripts.validate_fixtures` reads those files back, resolves references and independently tests the evidence available in each shift. Publication uses a directory rename after validation. `--check` regenerates for comparison. Only the nine evidence files belong in `environment/data/`. Future observations used by tests exist only in test memory or temporary development directories. Phase 3 will use its own answer-checking logic and trusted fixture copy. The diagram below shows the eventual trial.
+Run `scripts.generate_fixtures` on the development host. It stages CSV and JSON in a sibling temporary directory. `scripts.validate_fixtures` reads those files back, resolves references and independently tests the evidence available in each shift. Publication uses a directory rename after validation. `--check` regenerates for comparison. Only the nine evidence files belong in `environment/data/`. Future observations used by tests exist only in test memory or temporary development directories. The Phase 3 verifier reads an immutable copy under task-level `tests/reference/` and checks the nine reviewed digests. The structural answer schema sits at `environment/answer.schema.json`, outside the evidence directory. The [verifier design](verifier-design.md) describes the local implementation. The diagram below shows the eventual trial.
 
 ## Runtime boundary
 

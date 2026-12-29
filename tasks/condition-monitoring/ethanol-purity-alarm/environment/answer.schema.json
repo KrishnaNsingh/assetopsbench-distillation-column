@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "asset_id",
+          "quality_status",
+          "flow_gap_kmol_h",
+          "flow_balance_status",
+          "suspected_meter_id",
+          "evidence",
+          "recommended_action"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quality_status": {
+            "type": "string",
+            "enum": [
+              "sample_below_spec",
+              "sample_meets_spec",
+              "unresolved"
+            ]
+          },
+          "flow_gap_kmol_h": {
+            "type": "number",
+            "minimum": 0
+          },
+          "flow_balance_status": {
+            "type": "string",
+            "enum": [
+              "within_tolerance",
+              "outside_tolerance"
+            ]
+          },
+          "suspected_meter_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "object",
+            "required": [
+              "asset",
+              "context",
+              "flow",
+              "quality",
+              "excluded_assays",
+              "meter"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "asset": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "context": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "flow": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "quality": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "excluded_assays": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "evidence_id",
+                    "reason"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "evidence_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "reason": {
+                      "const": "collected_before_alarm"
+                    }
+                  }
+                }
+              },
+              "meter": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "recommended_action": {
+            "type": "string",
+            "enum": [
+              "investigate_process",
+              "inspect_identified_meter",
+              "verify_identified_meter",
+              "collect_fresh_sample",
+              "collect_fresh_sample_and_verify_flows",
+              "continue_monitoring",
+              "verify_flow_measurements"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

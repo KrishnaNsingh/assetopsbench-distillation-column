@@ -1,0 +1,38 @@
+[
+  {
+    "evidence_id": "E-e2e70b8ea9",
+    "asset_id": "DC-01",
+    "available_at": "2026-04-09T10:45:00Z",
+    "synthetic": true,
+    "case_id": "S-17",
+    "alarm_id": "E-964da73d32",
+    "asset_record_id": "E-872491a30d",
+    "specification_id": "E-a8792157cb",
+    "flow_policy_id": "E-2a31aefa26",
+    "decision_cutoff": "2026-04-09T10:45:00Z"
+  },
+  {
+    "evidence_id": "E-bc0984ae4b",
+    "asset_id": "DC-01",
+    "available_at": "2026-04-07T10:45:00Z",
+    "synthetic": true,
+    "case_id": "S-42",
+    "alarm_id": "E-fe448afd5f",
+    "asset_record_id": "E-872491a30d",
+    "specification_id": "E-a8792157cb",
+    "flow_policy_id": "E-2a31aefa26",
+    "decision_cutoff": "2026-04-07T10:45:00Z"
+  },
+  {
+    "evidence_id": "E-d9ef3df466",
+    "asset_id": "DC-01",
+    "available_at": "2026-04-08T10:45:00Z",
+    "synthetic": true,
+    "case_id": "S-68",
+    "alarm_id": "E-8fac76fca6",
+    "asset_record_id": "E-872491a30d",
+    "specification_id": "E-a8792157cb",
+    "flow_policy_id": "E-2a31aefa26",
+    "decision_cutoff": "2026-04-08T10:45:00Z"
+  }
+]

@@ -24,9 +24,9 @@ On 2026-12-28, two builds in fresh directories and the working snapshot matched 
 | specifications.json | `4e11346cb9db363aae761fc2e34068b82fe51a2cf13781d6c7a031b21cddccc7` |
 | telemetry.csv | `8e733cd92cac76a1b9a2149860bffb6db94b3a8296f6fd8a88318caf73206a47` |
 
-## Planned agent-answer validation
+## Agent-answer validation
 
-Phase 3 will implement the oracle and grader. The grader must independently recover the admissible conclusions from the immutable fixture. Use the same checks on artifacts from every harness.
+The local oracle and grader implement the [Phase 3 contract](verifier-design.md). The grader independently recovers the admissible conclusions from the immutable fixture. Use the same checks on artifacts from every harness.
 
 | Observable evidence | Required decision and follow-up |
 | --- | --- |

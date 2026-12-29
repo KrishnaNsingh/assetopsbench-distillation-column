@@ -1,8 +1,8 @@
 # DC-01 ethanol purity alarm
 
-Human review notes for issue #707. One trial covers three shift investigations. The instruction, task manifest and revision 1.0 evidence are present. Each cutoff snapshot has 16 synchronized telemetry rows, four recorded predictions, two assays and one independent meter comparison. The oracle, verifier images and native trial results belong to later phases.
+Human review notes for issue #707. One trial covers three shift investigations. The instruction, task manifest and revision 1.0 evidence are present. Each cutoff snapshot has 16 synchronized telemetry rows, four recorded predictions, two assays and one independent meter comparison. The oracle and independent verifier have passed local development controls. Separate images and native trial results belong to later phases. See the [grading contract and results](../../../docs/verifier-design.md).
 
-| Demand | Planned observable result | Eligible population per trial |
+| Demand | Observable graded result | Eligible population per trial |
 | --- | --- | --- |
 | Quality assessment and time selection | Sample decision, eligible evidence and applicable exclusions | Three cases |
 | Molar accounting | Gap and threshold classification from the selected snapshot | Three cases |

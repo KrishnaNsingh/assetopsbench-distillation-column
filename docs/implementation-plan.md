@@ -27,7 +27,7 @@ Effort is an engineering estimate for one contributor, excluding external review
 
 Revision 1.0 implements the evidence contracts, generator and development checks below. The upstream default-branch SHA and issue labels were rechecked on December 28 and match the baseline above. The owner selected the initial synthetic parameters. Independent domain review remains open. The records cover a 30-minute alarm at five-minute cadence, with a cutoff 15 minutes after the end. The previously proposed one-minute cadence and ten-minute window were superseded by the Phase 2 brief.
 
-Phase 3 should pin this revision and file hashes, independently implement the oracle on the published contract, then implement the grader against a trusted input copy and the submitted JSON. Compare decisions and evidence per claim, accept the documented alternatives, and separate invalid submissions from infrastructure errors. Use the Phase 4 control matrix to review grader behavior. Container and native-trial evidence follows in Phases 5–6.
+Phase 3 implemented the oracle and separate evidence-based grader and pinned the nine input hashes. Local controls exercise claim support, permitted alternatives and unscored infrastructure failures. [Implementation and local checks](verifier-design.md). Use the Phase 4 control matrix to review grader behavior. Container and native-trial evidence follows in Phases 5–6.
 
 ### Phase 2 work order used for this revision
 

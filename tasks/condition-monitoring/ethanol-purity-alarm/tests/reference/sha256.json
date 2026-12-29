@@ -1,0 +1,14 @@
+{
+  "revision": "1.0",
+  "files": {
+    "alarms.json": "98b1481e97c97448f387cd3c5538cdc395d475a0c8a08a336c140b124760977b",
+    "assays.csv": "d2ab46d582f01d8c4b3aec6eeaa9d7d2442f5364849f3a102f8deeefc1318776",
+    "assets.json": "94c4ec60a676156140b388d244343f7966594007a56986cd9b99f39c66b4477d",
+    "cases.json": "28f96a004e964d0d98f10f5e0fd125ad30cb17e47b81b4a4cfebdf3513b300a2",
+    "flow_policies.json": "bd2ed2f05bcb171da0ac05cb15bcc418f0b5c0ebe105332568fe30190ef1afe8",
+    "instrument_checks.csv": "9654d9463629403217bc82220b29aa61b6a9f5fb6983a9b1267d612fd72e0394",
+    "predictions.csv": "21611a8c1c222bb4e28affb4fe5f13c8dcf7c367c8a0cb0cf82ed332a48ff70d",
+    "specifications.json": "4e11346cb9db363aae761fc2e34068b82fe51a2cf13781d6c7a031b21cddccc7",
+    "telemetry.csv": "8e733cd92cac76a1b9a2149860bffb6db94b3a8296f6fd8a88318caf73206a47"
+  }
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "evidence_id": "E-964da73d32",
+    "asset_id": "DC-01",
+    "available_at": "2026-04-09T10:31:00Z",
+    "synthetic": true,
+    "case_id": "S-17",
+    "start_at": "2026-04-09T10:00:00Z",
+    "end_at": "2026-04-09T10:30:00Z",
+    "prediction_id": "E-e3d1c0d5af",
+    "alarm_type": "low_predicted_purity"
+  },
+  {
+    "evidence_id": "E-fe448afd5f",
+    "asset_id": "DC-01",
+    "available_at": "2026-04-07T10:31:00Z",
+    "synthetic": true,
+    "case_id": "S-42",
+    "start_at": "2026-04-07T10:00:00Z",
+    "end_at": "2026-04-07T10:30:00Z",
+    "prediction_id": "E-c6f08ba632",
+    "alarm_type": "low_predicted_purity"
+  },
+  {
+    "evidence_id": "E-8fac76fca6",
+    "asset_id": "DC-01",
+    "available_at": "2026-04-08T10:31:00Z",
+    "synthetic": true,
+    "case_id": "S-68",
+    "start_at": "2026-04-08T10:00:00Z",
+    "end_at": "2026-04-08T10:30:00Z",
+    "prediction_id": "E-2e51defa25",
+    "alarm_type": "low_predicted_purity"
+  }
+]

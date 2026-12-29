@@ -1,0 +1,42 @@
+[
+  {
+    "evidence_id": "E-872491a30d",
+    "asset_id": "DC-01",
+    "available_at": "2026-04-01T00:00:00Z",
+    "synthetic": true,
+    "asset_type": "continuous ethanol-water distillation column",
+    "process_description": "One feed, overhead distillate and bottoms. Steady molar throughput, negligible holdup change, total condenser and no side streams.",
+    "sampling_point_id": "SP-01",
+    "dataset_revision": "1.0",
+    "tags": {
+      "feed_kmol_h": {
+        "id": "FT-101",
+        "unit": "kmol/h"
+      },
+      "distillate_kmol_h": {
+        "id": "FT-102",
+        "unit": "kmol/h"
+      },
+      "bottoms_kmol_h": {
+        "id": "FT-103",
+        "unit": "kmol/h"
+      },
+      "reflux_kmol_h": {
+        "id": "FT-104",
+        "unit": "kmol/h"
+      },
+      "vapor_kmol_h": {
+        "id": "FT-105",
+        "unit": "kmol/h"
+      },
+      "pressure_bar_abs": {
+        "id": "PT-101",
+        "unit": "bar absolute"
+      },
+      "top_temperature_c": {
+        "id": "TT-101",
+        "unit": "degC"
+      }
+    }
+  }
+]

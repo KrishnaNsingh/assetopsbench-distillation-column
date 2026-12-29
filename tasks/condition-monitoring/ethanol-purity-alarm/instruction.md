@@ -14,7 +14,7 @@ For this column, FT-105 measures overhead vapor entering the total condenser. FT
 
 ## Answer format
 
-Return an object with one key, `cases`, an array containing one object per listed case. Include every field below. Each evidence field holds an array of unique record IDs. Array and object order have no significance.
+Return a regular UTF-8 JSON file of at most 65,536 bytes. Use exactly two top-level keys: `schema_version` (the string `"1.0"`) and `cases` (one object for each of the three manifest shifts, each exactly once). Include every field below. Unknown properties, duplicate keys, nonfinite numbers and duplicate references within a group are invalid. Case, property and citation order have no significance. The structural JSON Schema is supplied at `/app/answer.schema.json`.
 
 | Field | Value |
 | --- | --- |
@@ -23,7 +23,18 @@ Return an object with one key, `cases`, an array containing one object per liste
 | flow_gap_kmol_h | Finite nonnegative JSON number, within 0.001 kmol/h absolute of the calculated value |
 | flow_balance_status | `within_tolerance` or `outside_tolerance`, evaluated on the original measurements |
 | suspected_meter_id | Exact checked meter ID, or JSON null if unidentified |
-| recommended_action | One of `investigate_process`, `verify_identified_meter`, `inspect_identified_meter`, `collect_fresh_sample`, `collect_fresh_sample_and_verify_flows` |
+| recommended_action | One of the actions defined below |
 | evidence | Object with the six arrays below |
 
-In `evidence.context`, cite the alarm and its recorded prediction. In `evidence.quality`, cite the effective specification and a qualifying assay when one exists. In `evidence.excluded_assays`, cite available valid distillate assays reported during the window whose collection preceded it. In `evidence.flow`, cite the selected telemetry row and flow policy. In `evidence.meter`, cite a qualifying independent check for any named meter. In `evidence.asset`, cite the asset record. Use empty arrays where a category has no applicable record. Cite only relevant, available evidence. Choose the recommendation supported by your findings. Include only these fields.
+| Evidence group | Required contents |
+| --- | --- |
+| `asset` | The linked asset record ID. |
+| `context` | The linked alarm ID and the specific prediction ID it names as its trigger. |
+| `flow` | The selected synchronized telemetry record ID and the linked flow-policy ID. |
+| `quality` | The effective specification ID plus one or more qualifying assay IDs when available. If none qualifies, cite only the specification and report `unresolved`. The fixture requires concordant eligible assay decisions. |
+| `excluded_assays` | One object for **every** valid overhead assay collected before the alarm and reported during it, available by cutoff. Use exactly `{"evidence_id":"<record ID>","reason":"collected_before_alarm"}` for each. |
+| `meter` | One or more independently qualifying check IDs for the named external meter, or an empty array with a null meter. Only a linked feed, distillate or bottoms comparison that exceeds its allowance supports identification here. |
+
+Use empty arrays for groups without applicable evidence. The meter and sample findings are independent. Do not attribute the model alarm to an equipment failure. Submit the observed gap as a JSON number in kmol/h; a Boolean or quoted number is invalid. Equivalent numerical representations are allowed. Absolute error up to and including 0.001 kmol/h is accepted only for the numeric answer. The unrounded observed gap determines the physical classification.
+
+Choose the next advisory action by the sample decision. For a confirmed below-minimum sample, use `investigate_process`. For unresolved quality, use `collect_fresh_sample` or `collect_fresh_sample_and_verify_flows`. For a compliant sample with an identified discrepant meter, use `inspect_identified_meter` or `verify_identified_meter`. For a compliant sample without an identified discrepancy, use `verify_flow_measurements` if the flow gap exceeds tolerance, or `continue_monitoring` if flows reconcile.
