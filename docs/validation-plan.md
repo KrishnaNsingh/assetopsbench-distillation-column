@@ -75,3 +75,7 @@ The [robustness audit](phase4-robustness-audit.md) records the timing correction
 ## Phase 6 native validation
 
 The [native evaluation report](phase6-native-harbor-evaluation.md) records all ten standalone Harbor trials, trial timing, artifact digests and isolation observations. Use the report-only command to check the retained native results. Repeat the upstream release checks on the selected source commit.
+
+## Phase 7A offline analysis
+
+Use the [agent evaluation protocol](phase7-agent-evaluation-plan.md) for scored denominators, diagnostic coverage, infrastructure attribution and uncertainty. Retained native results and synthetic analyzer controls serve distinct purposes. Each approved future model configuration needs its own recorded identity and results directory.

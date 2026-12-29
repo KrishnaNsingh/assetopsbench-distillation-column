@@ -68,3 +68,7 @@ Local robustness review reached a conditional GO for packaging. Include the nine
 ## Phase 6 handoff
 
 Five native Oracle and five native No-op trials produced the expected binary rewards on a reconstructed candidate. See the [native evaluation report](phase6-native-harbor-evaluation.md) for the candidate identity and remaining release checks. Optional model evaluation requires a separately agreed scope and budget.
+
+## Phase 7A evaluation readiness
+
+Share the existing native controls after clean release-commit verification. Agent-specific dependencies, model routing and budget must be agreed before the pilot. See the [evaluation plan](phase7-agent-evaluation-plan.md).
