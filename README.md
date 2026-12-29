@@ -34,7 +34,7 @@ $env:UV_PYTHON_INSTALL_DIR = Join-Path $PWD '.tools/python'
 $env:UV_CACHE_DIR = Join-Path $PWD '.tools/uv-cache'
 $uv = '.\.tools\bootstrap\Scripts\uv.exe'
 & $uv sync --locked
-.\.tools\harbor\Scripts\harbor.exe --version
+harbor --version
 docker info --format '{{.OSType}} {{.ServerVersion}}'
 docker compose version
 ```
@@ -45,6 +45,6 @@ To recreate the project-local bootstrap on a fresh Windows checkout with Python 
 
 Phase 2 delivers revision 1.0 of the [evidence snapshot](tasks/condition-monitoring/ethanol-purity-alarm/environment/data), a deterministic generator, and development tests for the input evidence. Generate into a fresh directory with `uv run --locked python -m scripts.generate_fixtures --output PATH`, then validate that directory with `uv run --locked python -m scripts.validate_fixtures --data PATH`. With no arguments the generator targets the task’s data directory. It validates a staged build before publishing, accepts an identical destination, and preserves differing existing files for review.
 
-Phase 3 provides a deterministic reference solution, the public answer schema and an independent offline verifier. See the [verifier design and local reproduction commands](docs/verifier-design.md). Image builds, native trials and optional model evaluation follow in later phases. Issue #707 was open without the formal scope label on 2026-12-28.
+Phase 3 provides the reference solution, public answer schema and independent offline verifier. Phase 5 built separate Linux images and exercised the reviewed cases from an isolated candidate source snapshot. See the [verifier design](docs/verifier-design.md) and [packaging audit and reproduction commands](docs/phase5-packaging-audit.md). Native Harbor trials and clean release-commit verification are pending.
 
 Read the [implementation plan](docs/implementation-plan.md) for the release gates, [architecture](docs/architecture.md) for packaging, [evidence contract](docs/evidence-contract.md) for the revision 1.0 data dictionary and [validation plan](docs/validation-plan.md) for acceptance controls.

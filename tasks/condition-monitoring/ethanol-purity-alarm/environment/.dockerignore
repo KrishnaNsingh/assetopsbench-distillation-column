@@ -1,0 +1,13 @@
+*
+!answer.schema.json
+!data
+data/*
+!data/alarms.json
+!data/assays.csv
+!data/assets.json
+!data/cases.json
+!data/flow_policies.json
+!data/instrument_checks.csv
+!data/predictions.csv
+!data/specifications.json
+!data/telemetry.csv

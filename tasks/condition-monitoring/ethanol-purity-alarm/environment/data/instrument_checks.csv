@@ -1,0 +1,4 @@
+evidence_id,asset_id,available_at,synthetic,case_id,measured_at,telemetry_id,meter_id,method,valid,observed_rate_kmol_h,reference_rate_kmol_h,allowable_difference_kmol_h,measurement_unit
+E-507a277690,DC-01,2026-04-09T10:38:00Z,true,S-17,2026-04-09T10:30:00Z,E-4e6ce4eef3,FT-103,independent_transfer_standard,true,60.0,65.2,0.5,kmol/h
+E-d7927398a1,DC-01,2026-04-07T10:38:00Z,true,S-42,2026-04-07T10:30:00Z,E-034c118b8e,FT-104,independent_transfer_standard,true,60.0,60.1,0.5,kmol/h
+E-55ceaf94f0,DC-01,2026-04-08T10:38:00Z,true,S-68,2026-04-08T10:30:00Z,E-f801f3b228,FT-104,independent_transfer_standard,true,60.0,60.1,0.5,kmol/h

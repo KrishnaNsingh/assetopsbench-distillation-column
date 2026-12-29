@@ -1,6 +1,6 @@
 # DC-01 ethanol purity alarm
 
-Human review notes for issue #707. One trial covers three shift investigations. The instruction, task manifest and revision 1.0 evidence are present. Each cutoff snapshot has 16 synchronized telemetry rows, four recorded predictions, two assays and one independent meter comparison. The oracle and independent verifier have passed local development controls. Separate images and native trial results belong to later phases. See the [grading contract and results](../../../docs/verifier-design.md).
+Human review notes for issue #707. One trial covers three shift investigations. Each revision 1.0 cutoff snapshot has 16 synchronized telemetry rows, four recorded predictions, two assays and one independent meter comparison. Build the agent image from `environment/` and the separate offline verifier from `tests/`. The oracle and verifier passed direct Docker controls. Native Harbor trials are pending. See the [grading contract](../../../docs/verifier-design.md) and [packaging audit](../../../docs/phase5-packaging-audit.md).
 
 | Demand | Observable graded result | Eligible population per trial |
 | --- | --- | --- |

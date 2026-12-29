@@ -76,7 +76,12 @@ def test_release_files_match_public_and_trusted_contracts():
         p.relative_to(TASK / "environment").as_posix()
         for p in (TASK / "environment").rglob("*")
         if p.is_file()
-    } == {"answer.schema.json", *("data/" + name for name in documented)}
+    } == {
+        "Dockerfile",
+        ".dockerignore",
+        "answer.schema.json",
+        *("data/" + name for name in documented),
+    }
     for name, digest in documented.items():
         public = (DATA / name).read_bytes()
         assert public == (PRIVATE / "reference" / name).read_bytes()

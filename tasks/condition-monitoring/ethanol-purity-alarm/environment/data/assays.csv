@@ -1,0 +1,7 @@
+evidence_id,asset_id,available_at,synthetic,case_id,collected_at,reported_at,stream,sampling_point_id,valid,ethanol_mole_fraction
+E-2b2dd03509,DC-01,2026-04-09T09:52:00Z,true,S-17,2026-04-09T09:30:00Z,2026-04-09T09:50:00Z,distillate,SP-01,true,0.870
+E-5d7a83ec1f,DC-01,2026-04-09T10:28:00Z,true,S-17,2026-04-09T10:05:00Z,2026-04-09T10:25:00Z,distillate,SP-01,true,0.890
+E-52850db77e,DC-01,2026-04-07T09:52:00Z,true,S-42,2026-04-07T09:30:00Z,2026-04-07T09:50:00Z,distillate,SP-01,true,0.870
+E-8da1beeab9,DC-01,2026-04-07T10:28:00Z,true,S-42,2026-04-07T10:05:00Z,2026-04-07T10:25:00Z,distillate,SP-01,true,0.820
+E-2c24e12aad,DC-01,2026-04-08T09:52:00Z,true,S-68,2026-04-08T09:30:00Z,2026-04-08T09:50:00Z,distillate,SP-01,true,0.870
+E-ad1bf65cb7,DC-01,2026-04-08T10:28:00Z,true,S-68,2026-04-08T09:55:00Z,2026-04-08T10:25:00Z,distillate,SP-01,true,0.890

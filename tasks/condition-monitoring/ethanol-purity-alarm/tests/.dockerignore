@@ -1,0 +1,16 @@
+*
+!test.sh
+!verifier.py
+!answer_contract.py
+!reference
+reference/*
+!reference/sha256.json
+!reference/alarms.json
+!reference/assays.csv
+!reference/assets.json
+!reference/cases.json
+!reference/flow_policies.json
+!reference/instrument_checks.csv
+!reference/predictions.csv
+!reference/specifications.json
+!reference/telemetry.csv

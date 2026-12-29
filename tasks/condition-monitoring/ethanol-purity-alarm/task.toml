@@ -11,6 +11,7 @@ capabilities = ["record-selection", "flow-balance-calculation", "evidence-verifi
 data_provenance = "Author-generated deterministic synthetic DC-01 shift records, dataset revision 1.0"
 
 [agent]
+user = "analyst"
 timeout_sec = 600
 
 [environment]

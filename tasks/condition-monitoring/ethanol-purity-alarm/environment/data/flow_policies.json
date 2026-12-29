@@ -1,0 +1,13 @@
+[
+  {
+    "evidence_id": "E-2a31aefa26",
+    "asset_id": "DC-01",
+    "available_at": "2026-04-01T00:00:00Z",
+    "synthetic": true,
+    "effective_from": "2026-04-01T00:00:00Z",
+    "tolerance_kmol_h": 2.0,
+    "comparison_tolerance_kmol_h": 0.001,
+    "selection": "latest_valid_synchronized",
+    "flow_unit": "kmol/h"
+  }
+]

@@ -1,0 +1,7 @@
+FROM python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+
+WORKDIR /app
+RUN mkdir -p /app/output /logs/verifier
+COPY answer_contract.py verifier.py /tests/
+COPY --chmod=0755 test.sh /tests/test.sh
+COPY reference/ /tests/reference/
