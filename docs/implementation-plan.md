@@ -60,3 +60,7 @@ Phase 3 implemented the oracle and separate evidence-based grader and pinned the
 - [ ] Domain and technical reviewers apply the rubric. Release owner decides acceptance and disclosure of reference material. Model trials require a separate budget.
 
 [General contribution rules](https://github.com/ibm-foundation/AssetOpsBench/blob/0b73f2ec39731d33e78cf61139af5dc46b5afc85/CONTRIBUTING.md) · [Workflow](https://github.com/ibm-foundation/AssetOpsBench/blob/0b73f2ec39731d33e78cf61139af5dc46b5afc85/docs/scenario-contributions/README.md) · [Review rubric](https://github.com/ibm-foundation/AssetOpsBench/blob/0b73f2ec39731d33e78cf61139af5dc46b5afc85/docs/scenario-contributions/implementation-rubric.toml) · [Validation procedure](https://github.com/ibm-foundation/AssetOpsBench/blob/0b73f2ec39731d33e78cf61139af5dc46b5afc85/docs/scenario-contributions/validation.md) · [Proposal fields](https://github.com/ibm-foundation/AssetOpsBench/blob/0b73f2ec39731d33e78cf61139af5dc46b5afc85/.github/ISSUE_TEMPLATE/scenario-proposal.yml)
+
+## Phase 4 handoff
+
+Local robustness review reached a conditional GO for packaging. Include the nine reviewed public evidence files in the eventual source package and compare a clean checkout against the recorded digests. See the [Phase 4 audit](phase4-robustness-audit.md) for the tested controls and remaining limits.

@@ -128,6 +128,8 @@ def derive(case: Record, tables: dict[str, list[Record]], index: dict[str, Recor
     shift_scope = {i for i, r in index.items() if r.get("case_id", case_id) == case_id}
     available = {i for i, r in index.items() if r["available_at"] <= cutoff}
     usable = asset_scope & shift_scope & available
+    if case["evidence_id"] not in usable:
+        raise ReferenceError("unavailable trusted case manifest")
 
     def linked(field: str, table: str) -> Record:
         key = case[field]
@@ -145,7 +147,8 @@ def derive(case: Record, tables: dict[str, list[Record]], index: dict[str, Recor
         trigger not in tables["predictions"]
         or trigger["evidence_id"] not in usable
         or trigger["measured_at"] != lo
-        or trigger["available_at"] < lo
+        or not lo <= trigger["available_at"] <= alarm["available_at"]
+        or not lo <= hi <= alarm["available_at"] <= cutoff
         or Decimal(trigger["predicted_ethanol_mole_fraction"])
         >= standard["minimum_ethanol_mole_fraction"]
         or max(standard["effective_from"], policy["effective_from"]) > lo

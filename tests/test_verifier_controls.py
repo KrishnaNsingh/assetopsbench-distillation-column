@@ -224,3 +224,14 @@ def test_document_mutations(grader, tmp_path, variant, reason):
         ),
     }
     reject(grader, tmp_path, raw.get(variant, payload), reason)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [("quality_status", None), ("evidence", [{"asset": []}]), ("flow_gap_kmol_h", 0.998999)],
+)
+def test_phase4_fixed_controls(grader, tmp_path, field, value):
+    candidate = manual_answer()
+    candidate["cases"][1][field] = value
+    reason = "observed_gap" if field == "flow_gap_kmol_h" else "schema_violation"
+    reject(grader, tmp_path, json.dumps(candidate).encode(), reason)

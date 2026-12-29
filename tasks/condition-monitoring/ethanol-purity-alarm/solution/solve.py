@@ -24,6 +24,8 @@ def load_data(directory: Path) -> dict[str, list[Record]]:
 
 def investigate(case: Record, tables: dict[str, list[Record]]) -> Record:
     cutoff = case["decision_cutoff"]
+    if case["available_at"] > cutoff:
+        raise ValueError("case manifest unavailable at decision cutoff")
 
     def records(table: str) -> list[Record]:
         return [
@@ -48,7 +50,9 @@ def investigate(case: Record, tables: dict[str, list[Record]]) -> Record:
     if (
         spec["effective_from"] > start
         or policy["effective_from"] > start
-        or not start <= prediction["measured_at"] <= end
+        or prediction["measured_at"] != start
+        or not start <= prediction["available_at"] <= alarm["available_at"]
+        or not start <= end <= alarm["available_at"] <= cutoff
         or Decimal(prediction["predicted_ethanol_mole_fraction"]) >= minimum
     ):
         raise ValueError("inconsistent policies or alarm trigger")
