@@ -71,3 +71,7 @@ Positive controls must earn 1 on a complete otherwise-valid submission. Accept t
 ## Phase 4 local results
 
 The [robustness audit](phase4-robustness-audit.md) records the timing corrections, independent industrial combinations, fixed and varied submission denominators, and reproduction commands. Run the full development suite before packaging.
+
+## Phase 6 native validation
+
+The [native evaluation report](phase6-native-harbor-evaluation.md) records all ten standalone Harbor trials, trial timing, artifact digests and isolation observations. Use the report-only command to check the retained native results. Repeat the upstream release checks on the selected source commit.

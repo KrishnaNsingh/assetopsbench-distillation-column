@@ -64,3 +64,7 @@ Phase 3 implemented the oracle and separate evidence-based grader and pinned the
 ## Phase 4 handoff
 
 Local robustness review reached a conditional GO for packaging. Include the nine reviewed public evidence files in the eventual source package and compare a clean checkout against the recorded digests. See the [Phase 4 audit](phase4-robustness-audit.md) for the tested controls and remaining limits.
+
+## Phase 6 handoff
+
+Five native Oracle and five native No-op trials produced the expected binary rewards on a reconstructed candidate. See the [native evaluation report](phase6-native-harbor-evaluation.md) for the candidate identity and remaining release checks. Optional model evaluation requires a separately agreed scope and budget.
