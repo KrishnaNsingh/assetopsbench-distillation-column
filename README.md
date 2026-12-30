@@ -35,6 +35,10 @@ The Phase 6 candidate earned reward 1 on five native Oracle trials and reward 0 
 
 Reviewers can start with the [operator instruction](tasks/condition-monitoring/ethanol-purity-alarm/instruction.md), [industrial audit](docs/industrial-audit.md), [verifier design](docs/verifier-design.md) and [packaging audit](docs/phase5-packaging-audit.md). The [validation plan](docs/validation-plan.md) contains the approved evidence digests.
 
+The exact release commit still needs validation. A maintainer acknowledged the tmux and asciinema requirements for Terminus-2. Dependency provisioning remains open, and compatibility with Terminus-2 and Stirrup remains unverified.
+
 ## License and contribution
 
-A license for this repository's code and synthetic evidence has yet to be declared. The owner must confirm redistribution terms before release. Contributions follow the documented review and contributor sign-off process. [Contributing](CONTRIBUTING.md)
+Copyright 2026 Krishna Narayan Singh
+
+The original benchmark code, documentation and synthetic evidence are distributed under the Apache License, Version 2.0 (Apache-2.0). Third-party materials, including dependencies and container base images, retain their respective licenses. The architecture guide credits the packaging example. [License](LICENSE) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md)
