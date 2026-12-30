@@ -96,7 +96,7 @@ $env:UV_PYTHON_INSTALL_DIR=Join-Path $PWD '.tools/python'
 & $p -m scripts.smoke_packaging
 ```
 
-On Linux with the locked development environment, the same smoke command is `uv run --locked python -m scripts.smoke_packaging`. On Windows the one-time access repair used `icacls <data-directory> /grant "KRISHNA\krishna:(OI)(CI)(RX)"` from the directory-owner context. No ACL modification is part of reproduction or packaging. The upstream CLI is invoked as `harbor`. The separate local Python environment is used only for library-level schema validation.
+On Linux with the locked development environment, the same smoke command is `uv run --locked python -m scripts.smoke_packaging`. On Windows the one-time access repair used `icacls <data-directory> /grant "<developer-account>:(OI)(CI)(RX)"` from the directory-owner context. No ACL modification is part of reproduction or packaging. The upstream CLI is invoked as `harbor`. The separate local Python environment is used only for library-level schema validation.
 
 ## Phase 6 handoff
 
